@@ -1,0 +1,545 @@
+=== Predictive maintenance ===
+Predictive maintenance techniques are designed to help determine the condition of in-service equipment in order to estimate when maintenance should be performed. This approach offers cost savings over routine or time-based preventive maintenance, because tasks are performed only when warranted by the actual condition of the asset.[1][2]
+
+The primary objective of predictive maintenance is to enable the scheduled execution of corrective maintenance and to prevent unexpected equipment failures. By evaluating measurements of equipment state, maintenance interventions—such as spare parts procurement and labor allocation—can be planned in advance, converting unplanned outages into shorter, scheduled stops and increasing overall plant availability. Additional outcomes include extended equipment service life, improved workplace safety, reduced environmental incidents, and optimized spare parts inventory.[2]
+
+Predictive maintenance differs from preventive maintenance because it does take into account the current condition of equipment (with measurements), instead of average or expected life statistics, to predict when maintenance will be required. Machine Learning approaches are adopted for the forecasting of its future states.[3]
+
+Some of the main components that are necessary for implementing predictive maintenance are data collection and preprocessing, early fault detection, fault detection, time to failure prediction, and maintenance scheduling and resource optimization.[4] Predictive maintenance has been considered to be one of the driving forces for improving productivity and one of the ways to achieve "just-in-time" in manufacturing.[5]
+
+Overview
+Predictive maintenance evaluates the condition of equipment by performing periodic (offline) or continuous (online) equipment condition monitoring. The ultimate goal of the approach is to perform maintenance at a scheduled point in time when the maintenance activity is most cost-effective and before the equipment loses performance within a threshold. In capital-intensive sectors such as power generation and continuous manufacturing, unplanned downtime can result in substantial production losses and regulatory or contractual penalties for non-delivery.[2] This is in contrast to time- and/or operation count-based maintenance, where a piece of equipment gets maintained whether it needs it or not. Time-based maintenance is labor intensive, ineffective in identifying problems that develop between scheduled inspections, and therefore is not cost-effective.
+
+Most predictive inspections are performed while equipment is in service, thereby minimizing disruption of normal system operations. Adoption of predictive maintenance can result in substantial cost savings and higher system reliability.
+
+To scale across large industrial facilities, condition monitoring data is typically integrated with a computerized maintenance management system (CMMS) so that degradation alerts automatically generate work orders, allocate spare parts, and log maintenance history for specific asset objects.[6] For example, in 2010 the mining company Boliden implemented an integrated distributed control system (DCS) and predictive maintenance architecture linked directly to its plant CMMS at the object level, transferring diagnostic data via industrial communication protocols including HART, IEC 61850, and OPC.
+
+Methodology and principles
+Predictive maintenance operates within the broader framework of prognostics and health management (PHM) and relies on tracking asset degradation over time.[7]
+
+P-F curve: The P-F (Potential-to-Functional failure) curve illustrates how an asset degrades over time. Point P marks the earliest stage at which an incipient fault becomes detectable through condition monitoring technologies, while Point F represents functional failure, where the asset can no longer perform its intended function. The P-F interval defines the window of opportunity during which maintenance can be planned and executed before breakdown occurs.[8]
+Diagnostics vs. prognostics: Diagnostics involves detecting an anomaly, isolating the faulty component, and identifying the root cause of an existing degradation mode. Prognostics projects the current health state forward in time to estimate the remaining useful life (RUL) of the asset—the expected time or number of operating cycles remaining before the asset reaches functional failure.[7]
+Condition monitoring technologies
+To evaluate equipment condition, predictive maintenance utilizes nondestructive testing technologies such as infrared, acoustic (partial discharge and airborne ultrasonic), corona detection, vibration analysis, sound level measurements, oil analysis, and other specific online tests. A new approach in this area is to utilize measurements on the actual equipment in combination with measurement of process performance, measured by other devices, to trigger equipment maintenance. This is primarily available in collaborative process automation systems (CPAS). Site measurements are often supported by wireless sensor networks to reduce the wiring cost.
+
+Vibration analysis
+Vibration analysis is widely applied to rotating machinery such as motors, pumps, turbines, compressors, and gearboxes. Multi-axis accelerometers measure vibration amplitude and frequency spectra to identify mechanical issues including rotor imbalance, shaft misalignment, bearing wear, and gear tooth damage.[9] Effective implementation requires baseline spectral measurements and trained analysts or automated diagnostic algorithms to distinguish fault frequencies from normal operational vibration.[10]
+
+Motor current signature analysis
+In environments where high background mechanical noise masks vibration signals or where sensors cannot be mounted directly on equipment, motor current signature analysis (MCSA) serves as a non-intrusive alternative. MCSA performs spectral analysis on the electrical current and voltage signals supplying an induction motor to detect both electrical faults (such as stator winding shorts and broken rotor bars) and mechanical load anomalies.[11]
+
+Ultrasonic and acoustic analysis
+Acoustic monitoring evaluates sound emissions across sonic and ultrasonic frequency ranges. Ultrasonic sensors detect high-frequency friction and stress waves—typically above 20 kHz, beyond human hearing—filtering out lower-frequency plant noise. Because friction and turbulence often increase before significant heat or low-frequency vibration develops, airborne and structure-borne ultrasound can provide early warning of bearing lubrication deficiency, compressed air or steam leaks, and electrical partial discharge or corona discharge.[12] Sonic monitoring operates in the audible range and is lower in cost, though generally limited to mechanical leak and structural checks.
+
+Infrared thermography
+Infrared thermography uses thermal imaging cameras to detect abnormal temperature distributions across electrical and mechanical assets. It is applicable to both high- and low-speed equipment and is commonly used to identify loose electrical connections, overloaded circuits, phase imbalances, refractory degradation, and overheating bearings.[13]
+
+Oil and tribological analysis
+Oil analysis evaluates lubricating fluids to assess both lubricant health and internal machine wear over long operating periods:[14]
+
+Used oil analysis measures chemical and physical properties of the lubricant itself—such as viscosity, acidity, oxidation, and water or fuel contamination—to determine its suitability for continued service.
+Wear particle analysis (ferrography and elemental spectroscopy) examines solid metallic and non-metallic debris suspended in the oil to determine particle composition, size, concentration, and morphology, indicating active wear in bearings, gears, or hydraulic components.
+Remote visual inspection
+Remote visual inspection (RVI) provides a primary non-destructive assessment of external and internal surfaces for cracks, corrosion, deformation, and leaks. Inspections require adequate illumination (typically at least 350 lux for general surface examination) and employ optical or digital borescopes and endoscopes to inspect confined spaces without machine disassembly.[15]
+
+Data analytics and modeling
+Modern predictive maintenance systems combine sensor telemetry with analytical models to forecast degradation trajectories:
+
+Statistical process control (SPC): Establishes normal operating baselines and control limits from historical sensor readings, flagging statistical drift or threshold violations as early indicators of degradation.
+Physics-based (model-based) approaches: Compare real-time measured parameters against mathematical models of the physical system to diagnose anomalies. Model-based fault diagnosis was notably developed by NASA to monitor developing faults in the Space Shuttle main engine.[16]
+Data-driven and machine learning approaches: Utilize supervised learning (when historical run-to-failure labels exist) and unsupervised anomaly detection (such as clustering or isolation algorithms when failure data is scarce) to identify complex multi-sensor degradation patterns.[17]
+Hybrid models and digital twins: Integrate physics-based simulations with real-time sensor streams in a digital twin to simulate remaining useful life under varying operating loads.[18]
+Smart testing strategies: Optimize the sequence and timing of diagnostic tests to minimize inspection costs while maximizing fault isolation accuracy.[19]
+Applications
+Manufacturing
+In discrete and process manufacturing, Industrial Internet of Things (IIoT) sensors collect continuous telemetry from CNC machines, robotics, compressors, and conveyors to detect early signs of tool wear, bearing degradation, and process drift before unplanned line stoppages occur.[5][20]
+
+Energy and power generation
+Power plants and renewable energy installations—particularly offshore wind turbines—use SCADA telemetry, vibration sensors, and gearbox oil monitoring to predict blade, bearing, and transformer degradation, reducing costly offshore maintenance dispatches and grid unavailability.[21]
+
+Railway
+Railway operators apply predictive maintenance to rolling stock, tracks, and signaling infrastructure to prevent service disruptions and improve safety. Applications include wayside acoustic and thermal axle-box detectors, cab-based track geometry and track-void monitoring systems, and current/force monitoring of point machines (turnout actuators) to detect early mechanical degradation prior to failure.[22]
+
+Oil and gas
+In upstream and downstream oil and gas operations—particularly on remote offshore platforms and subsea pipelines—sensor analytics monitor rotating pumps, compressors, and valves to forecast component wear, prevent safety hazards, and schedule maintenance within limited logistical windows.[23]
+
+Environmental monitoring
+Predictive maintenance is applied to networks of low-cost electrochemical and optical gas sensors used in air quality monitoring to detect sensor calibration drift and unit-to-unit degradation over time, ensuring measurement accuracy without premature sensor replacement.[24]
+
+Standards
+Several international standards govern condition monitoring, diagnostics, and predictive maintenance architectures:
+
+ISO 13374: Condition monitoring and diagnostics of machines — Data processing, communication and presentation (defines a six-layer open architecture from data acquisition to advisory generation).
+ISO 17359: Condition monitoring and diagnostics of machines — General guidelines (establishes general procedures for setting up condition monitoring programs).
+ISO 18436: Condition monitoring and diagnostics of machines — Requirements for qualification and assessment of personnel.
+
+
+
+
+
+
+
+
+
+=== Preventive maintenance ===
+
+
+The technical meaning of maintenance involves functional checks, servicing, repairing or replacing of necessary devices, equipment, machinery, building infrastructure and supporting utilities in industrial, business, and residential installations.[1][2] Terms such as "predictive" or "planned" maintenance describe various cost-effective practices aimed at keeping equipment operational; these activities occur either before[3] or after a potential failure.
+
+
+Preventive maintenance is work done BEFORE fault, while corrective maintenance is repair work done AFTER a fault.
+Definitions
+Maintenance functions can be defined as maintenance, repair and overhaul (MRO), and MRO is also used for maintenance, repair and operations.[4] Over time, the terminology of maintenance and MRO has begun to become standardized. The United States Department of Defense uses the following definitions:[5]
+
+Any activity—such as tests, measurements, replacements, adjustments, and repairs—intended to retain or restore a functional unit in or to a specified state in which the unit can perform its required functions.[5]
+All action taken to retain material in a serviceable condition or to restore it to serviceability. It includes inspections, testing, servicing, classification as to serviceability, repair, rebuilding, and reclamation.[5]
+All supply and repair action taken to keep a force in condition to carry out its mission.[5]
+The routine recurring work required to keep a facility (plant, building, structure, ground facility, utility system, or other real property) in such condition that it may be continuously used, at its original or designed capacity and efficiency for its intended purpose.[5]
+Maintenance is strictly connected to the utilization stage of the product or technical system, in which the concept of maintainability must be included. In this scenario, maintainability is considered as the ability of an item, under stated conditions of use, to be retained in or restored to a state in which it can perform its required functions, using prescribed procedures and resources.[6]
+
+In some domains like aircraft maintenance, terms maintenance, repair and overhaul[7] also include inspection, rebuilding, alteration and the supply of spare parts, accessories, raw materials, adhesives, sealants, coatings and consumables for aircraft maintenance at the utilization stage. In international civil aviation maintenance means:
+
+The performance of tasks required to ensure the continuing airworthiness of an aircraft, including any one or combination of overhaul, inspection, replacement, defect rectification, and the embodiment of a modification or a repair.[8]
+This definition covers all activities for which aviation regulations require issuance of a maintenance release document (aircraft certificate of return to service – CRS).
+
+
+Road repair
+Types
+The marine and air transportation,[9] offshore structures,[10] industrial plant and facility management industries depend on maintenance, repair and overhaul (MRO) including scheduled or preventive paint maintenance programmes to maintain and restore coatings applied to steel in environments subject to attack from erosion, corrosion and environmental pollution.[10]
+
+The basic types of maintenance falling under MRO include:
+
+Preventive maintenance, where equipment is checked and serviced in a planned manner (in a scheduled points in time or continuously)
+Corrective maintenance, where equipment is repaired or replaced after wear, malfunction or break down
+Reinforcement[11]
+Architectural Conservation and Art Conservation employ MRO to preserve, rehabilitate, restore, or reconstruct historical structures and artifacts with stone, brick, glass, metal, wood, etc. which match the original constituent materials where possible, or with suitable alternative materials when not.[12]
+
+Preventive maintenance
+
+C-130J Hercules preventive cleaning at Keesler Air Force Base, Mississippi after a period of operation over the Gulf of Mexico (salt and moisture which lead to active corrosion require regular cleaning)
+Preventive maintenance (PM) is "a routine for periodically inspecting" with the goal of "noticing small problems and fixing them before major ones develop."[13] Ideally, "nothing breaks down."[14]
+
+The main goal behind PM is for the equipment to make it from one planned service to the next planned service without any failures caused by fatigue, extreme fluctuation in temperature (such as heat waves[15]) during seasonal changes, neglect, or normal wear (preventable items), which Planned Maintenance and Condition Based Maintenance help to achieve by replacing worn components before they actually fail. Maintenance activities include partial or complete overhauls at specified periods, oil changes, lubrication, minor adjustments, and so on. In addition, workers can record equipment deterioration so they know to replace or repair worn parts before they cause system failure.
+
+The New York Times gave an example of "machinery that is not lubricated on schedule" that functions "until a bearing burns out." Preventive maintenance contracts are generally a fixed cost, whereas improper maintenance introduces a variable cost: replacement of major equipment.[13]
+
+Main objectives of PM are:
+
+Enhance capital equipment productive life.
+Reduce critical equipment breakdown.
+Minimize production loss due to equipment failures.
+Preventive maintenance or preventative[16] maintenance (PM) has the following meanings:
+
+The care and servicing by personnel for the purpose of maintaining equipment in satisfactory operating condition by providing for systematic inspection, detection, and correction of incipient failures either before they occur or before they develop into major defects.
+The work carried out on equipment in order to avoid its breakdown or malfunction. It is a regular and routine action taken on equipment in order to prevent its breakdown.[17]
+Maintenance, including tests, measurements, adjustments, parts replacement, and cleaning, performed specifically to prevent faults from occurring.
+Other terms and abbreviations related to PM are:
+
+scheduled maintenance[18]
+planned maintenance,[19] which may include scheduled downtime for equipment replacement
+planned preventive maintenance (PPM) is another name for PM[20]
+breakdown maintenance:[20] fixing things only when they break. This is also known as "a reactive maintenance strategy"[21] and may involve "consequential damage."[22]
+Planned maintenance
+"Routine maintenance" redirects here. For the album by Aaron West and the Roaring Twenties, see Routine Maintenance (album).
+Planned preventive maintenance (PPM), more commonly referred to as simply planned maintenance (PM) or scheduled maintenance, is any variety of scheduled maintenance to an object or item of equipment. Specifically, planned maintenance is a scheduled service visit carried out by a competent and suitable agent, to ensure that an item of equipment is operating correctly and to therefore avoid any unscheduled breakdown and downtime.[23]
+
+The key factor as to when and why this work is being done is timing, and involves a service, resource or facility being unavailable.[18][19] By contrast, condition-based maintenance is not directly based on equipment age.
+
+Planned maintenance is preplanned, and can be date-based, based on equipment running hours, or on distance travelled.
+
+Parts that have scheduled maintenance at fixed intervals, usually due to wearout or a fixed shelf life, are sometimes known as time-change interval, or TCI items.
+
+Predictive maintenance
+Main article: Predictive maintenance
+Predictive maintenance techniques are designed to help determine the condition of in-service equipment in order to estimate when maintenance should be performed. This approach promises cost savings over routine or time-based preventive maintenance, because tasks are performed only when warranted. Thus, it is regarded as condition-based maintenance carried out as suggested by estimations of the degradation state of an item. The main promise of predictive maintenance is to allow convenient scheduling of corrective maintenance, and to prevent unexpected equipment failures.[3] This maintenance strategy uses sensors to monitor key parameters within a machine or system, and uses this data in conjunction with analysed historical trends to continuously evaluate the system health and predict a breakdown before it happens.[24] This strategy allows maintenance to be performed more efficiently, since more up-to-date data is obtained about how close the product is to failure.[25]
+
+Predictive replacement is the replacement of an item that is still functioning properly.[26][failed verification] Usually it is a tax-benefit based [citation needed ] replacement policy whereby expensive equipment or batches of individually inexpensive supply items are removed and donated on a predicted/fixed shelf life schedule. These items are given to tax-exempt institutions.[27][citation needed ]
+
+Condition-based maintenance
+Condition-based maintenance (CBM), briefly described, is maintenance when need arises. Albeit chronologically much older, it is considered one section or practice inside the broader and newer predictive maintenance field, where new AI technologies and connectivity abilities are put to action and where the acronym CBM is more often used to describe 'condition based monitoring' rather than the maintenance itself. CBM maintenance is performed after one or more indicators show that equipment is going to fail or that equipment performance is deteriorating.
+
+This concept is applicable to mission-critical systems that incorporate active redundancy and fault reporting. It is also applicable to non-mission-critical systems that lack redundancy and fault reporting.
+
+Condition-based maintenance was introduced to try to maintain the correct equipment at the right time. CBM is based on using real-time data to prioritize and optimize maintenance resources. Observing the state of the system is known as condition monitoring. Such a system will determine the equipment's health, and act only when maintenance is actually necessary. Developments in recent years have allowed extensive instrumentation of equipment, and together with better tools for analyzing condition data, the maintenance personnel of today is more than ever able to decide what is the right time to perform maintenance on some piece of equipment. Ideally, condition-based maintenance will allow the maintenance personnel to do only the right things, minimizing spare parts cost, system downtime and time spent on maintenance. In industrial settings, CBM by vibration analysis is a primary tool for heavy rotating equipment.
+
+Challenges
+Despite its usefulness of equipment, there are several challenges to the use of CBM. First and most important of all, the initial cost of CBM can be high. It requires improved instrumentation of the equipment. Often the cost of sufficient instruments can be quite large, especially on equipment that is already installed. Wireless systems have reduced the initial cost. Therefore, it is important for the installer to decide the importance of the investment before adding CBM to all equipment. A result of this cost is that the first generation of CBM in the oil and gas industry has only focused on vibration in heavy rotating equipment.
+
+Secondly, introducing CBM will invoke a major change in how maintenance is performed, and potentially to the whole maintenance organization in a company. Organizational changes are in general difficult.
+
+Also, the technical side of it is not always simple. Even if some types of equipment can easily be observed by measuring simple values such as vibration (displacement, velocity or acceleration), temperature or pressure, it is not trivial to turn this measured data into actionable knowledge about the health of the equipment.
+
+Value potential
+As systems get more costly, and equipment and information systems tend to become cheaper and more reliable, CBM becomes an important tool for running a plant or factory in an optimal manner. Better operations will lead to lower production cost and lower use of resources. Lower use of resources may be one of the most important differentiators in a future where environmental issues become more important by the day.
+
+Another scenario where value can be created is by monitoring the health of a car motor. Rather than changing parts at predefined intervals, the car itself can tell you when something needs to be changed based on cheap and simple instrumentation.
+
+It is US Department of Defense policy that condition-based maintenance (CBM) be "implemented to improve maintenance agility and responsiveness, increase operational availability, and reduce life cycle total ownership costs".[28]
+
+Advantages and disadvantages
+CBM has some advantages over planned maintenance:
+
+Improved system reliability
+Decreased maintenance costs
+Decreased number of maintenance operations causes a reduction of human error influences
+Its disadvantages are:
+
+High installation costs, for minor equipment items often more than the value of the equipment
+Unpredictable maintenance periods cause costs to be divided unequally.
+Increased number of parts (the CBM installation itself) that need maintenance and checking.
+Today, due to its costs, CBM is not used for less important parts of machinery despite obvious advantages. However it can be found everywhere where increased safety is required, and in future will be applied even more widely.[29][30]
+
+
+Preventive maintenance is work done BEFORE fault, while corrective maintenance is repair work done AFTER a fault.
+Corrective maintenance
+Main article: Corrective maintenance
+Corrective maintenance is a type of maintenance used for equipment after equipment break down or malfunction and is often most expensive – not only can worn equipment damage other parts and cause multiple damage, but consequential repair and replacement costs and loss of revenues due to down time during overhaul can be significant. Rebuilding and resurfacing of equipment and infrastructure damaged by erosion and corrosion as part of corrective or preventive maintenance programmes involves conventional processes such as welding and metal flame spraying, as well as engineered solutions with thermoset polymeric materials.
+
+
+
+
+
+
+
+
+=== Reliability-centered maintenance ===
+
+Reliability-centered maintenance (RCM) is a concept of maintenance planning to ensure that systems continue to do what their users require in their present operating context.[1] Successful implementation of RCM will lead to increase in cost effectiveness, reliability, machine uptime, and a greater understanding of the level of risk that the organization is managing.
+
+Context
+It is generally used to achieve improvements in fields such as the establishment of safe minimum levels of maintenance, changes to operating procedures and strategies and the establishment of capital maintenance regimes and plans. Successful implementation of RCM will lead to increase in cost effectiveness, machine uptime, and a greater understanding of the level of risk that the organization is managing.
+
+John Moubray characterized RCM as a process to establish the safe minimum levels of maintenance.[2] This description echoed statements in the Nowlan and Heap report from United Airlines.
+
+It is defined by the technical standard SAE JA1011, Evaluation Criteria for RCM Processes, which sets out the minimum criteria that any process should meet before it can be called RCM. This starts with the seven questions below, worked through in the order that they are listed:
+
+1. What is the item supposed to do and its associated performance standards?
+2. In what ways can it fail to provide the required functions?
+3. What are the events that cause each failure?
+4. What happens when each failure occurs?
+5. In what way does each failure matter?
+6. What systematic task can be performed proactively to prevent, or to diminish to a satisfactory degree, the consequences of the failure?
+7. What must be done if a suitable preventive task cannot be found?
+Reliability centered maintenance is an engineering framework that enables the definition of a complete maintenance regimen. It regards maintenance as the means to maintain the functions a user may require of machinery in a defined operating context. As a discipline it enables machinery stakeholders to monitor, assess, predict and generally understand the working of their physical assets. This is embodied in the initial part of the RCM process which is to identify the operating context of the machinery, and write a Failure Mode Effects and Criticality Analysis (FMECA). The second part of the analysis is to apply the "RCM logic", which helps determine the appropriate maintenance tasks for the identified failure modes in the FMECA. Once the logic is complete for all elements in the FMECA, the resulting list of maintenance is "packaged", so that the periodicities of the tasks are rationalised to be called up in work packages; it is important not to destroy the applicability of maintenance in this phase. Lastly, RCM is kept live throughout the "in-service" life of machinery, where the effectiveness of the maintenance is kept under constant review and adjusted in light of the experience gained.
+
+RCM can be used to create a cost-effective maintenance strategy to address dominant causes of equipment failure. It is a systematic approach to defining a routine maintenance program composed of cost-effective tasks that preserve important functions.
+
+The important functions (of a piece of equipment) to preserve with routine maintenance are identified, their dominant failure modes and causes determined and the consequences of failure ascertained. Levels of criticality are assigned to the consequences of failure. Some functions are not critical and are left to "run to failure" while other functions must be preserved at all cost. Maintenance tasks are selected that address the dominant failure causes. This process directly addresses maintenance preventable failures. Failures caused by unlikely events, non-predictable acts of nature, etc. will usually receive no action provided their risk (combination of severity and frequency) is trivial (or at least tolerable). When the risk of such failures is very high, RCM encourages (and sometimes mandates) the user to consider changing something which will reduce the risk to a tolerable level.
+
+The result is a maintenance program that focuses scarce economic resources on those items that would cause the most disruption if they were to fail.
+
+RCM emphasizes the use of predictive maintenance (PdM) techniques in addition to traditional preventive measures.
+
+Background
+The term "reliability-centered maintenance" authored by Tom Matteson, Stanley Nowlan and Howard Heap of United Airlines (UAL) to describe a process used to determine the optimum maintenance requirements for aircraft[3][disputed – discuss] (having left United Airlines to pursue a consulting career a few months before the publication of the final Nowlan-Heap report, Matteson received no authorial credit for the work[citation needed ]). The US Department of Defense (DOD) sponsored the authoring of both a textbook (by UAL) and an evaluation report (by Rand Corporation) on Reliability-Centered Maintenance, both published in 1978. They brought RCM concepts to the attention of a wider audience.
+
+The first generation of jet aircraft had a crash rate that would be considered highly alarming today, and both the Federal Aviation Administration (FAA) and the airlines' senior management felt strong pressure to improve matters. In the early 1960s, with FAA approval the airlines began to conduct a series of intensive engineering studies on in-service aircraft. The studies proved that the fundamental assumption of design engineers and maintenance planners—that every aircraft and every major component thereof (such as its engines) had a specific "lifetime" of reliable service, after which it had to be replaced (or overhauled) in order to prevent failures—was wrong in nearly every specific example in a complex modern jet airliner.
+
+This was one of many astounding discoveries that have revolutionized the managerial discipline of physical asset management and have been at the base of many developments since this seminal work was published. Among some of the paradigm shifts inspired by RCM were:
+
+an understanding that the vast majority of failures are not necessarily linked to the age of the asset
+changing from efforts to predict life expectancies to trying to manage the process of failure
+an understanding of the difference between the requirements of assets from a user perspective, and the design reliability of the asset
+an understanding of the importance of managing assets on condition (often referred to as condition monitoring, condition based maintenance and predictive maintenance)
+an understanding of four basic routine maintenance tasks
+linking levels of tolerable risk to maintenance strategy development
+Later RCM was defined in the standard SAE JA1011, Evaluation Criteria for Reliability-Centered Maintenance (RCM) Processes. This sets out the minimum criteria for what is, and for what is not, able to be defined as RCM. The standard is a watershed event in the ongoing evolution of the discipline of physical asset management. Prior to the development of the standard many processes were labeled as RCM even though they were not true to the intentions and the principles in the original report that defined the term publicly.
+
+Basic features
+The RCM process described in the DOD/UAL report recognized three principal risks from equipment failures: threats
+
+to safety,
+to operations, and
+to the maintenance budget.
+Modern RCM gives threats to the environment a separate classification, though most forms manage them in the same way as threats to safety.
+
+RCM offers five principal options among the risk management strategies:
+
+Predictive maintenance tasks,
+Preventive Restoration or Preventive Replacement maintenance tasks,
+Detective maintenance tasks,
+Run-to-Failure, and
+One-time changes to the "system" (changes to hardware design, to operations, or to other things).
+RCM also offers specific criteria to use when selecting a risk management strategy for a system that presents a specific risk when it fails. Some are technical in nature (can the proposed task detect the condition it needs to detect? does the equipment actually wear out, with use?). Others are goal-oriented (is it reasonably likely that the proposed task-and-task-frequency will reduce the risk to a tolerable level?). The criteria are often presented in the form of a decision-logic diagram, though this is not intrinsic to the nature of the process.
+
+In use
+After being created by the commercial aviation industry, RCM was adopted by the U.S. military (beginning in the mid-1970s) and by the U.S. commercial nuclear power industry (in the 1980s).
+
+Starting in the late 1980s, an independent initiative led by John Moubray corrected some early flaws in the process, and adapted it for use in the wider industry.[2] Moubray was also responsible for popularizing the method and for introducing it to much of the industrial community outside of the aviation industry. In the two decades since this approach (called by the author RCM2) was first released, industry has undergone massive change with advances in lean thinking and efficiency methods. At this point in time many methods sprung up that took an approach of reducing the rigour of the RCM approach. The result was the propagation of methods that called themselves RCM, yet had little in common with the original concepts. In some cases these were misleading and inefficient, while in other cases they were even dangerous. Since each initiative is sponsored by one or more consulting firms eager to help clients use it, there is still considerable disagreement about their relative dangers (or merits).[citation needed ]
+
+The RCM standard (SAE JA1011, available from http://www.sae.org) provides the minimum criteria that processes must comply with if they are to be called RCM.
+
+Although a voluntary standard, it provides a reference for companies looking to implement RCM to ensure they are getting a process, software package or service that is in line with the original report.
+
+The Norwegian hydro power giant Statkraft introduced RCM in the mid-90s, analyzing their hydro power plant Lio kraftverk.
+
+The Walt Disney Company introduced RCM to its parks in 1997, led by Paul Pressler and consultants McKinsey & Company, laying off a large number of maintenance workers and saving large amounts of money. Some people blamed the new cost-conscious maintenance culture for some of the Incidents at Disneyland Resort that occurred in the following years.
+
+
+
+
+=== Failure mode and effects analysis ===
+
+FMEA" redirects here. For other uses, see FMEA (disambiguation).
+
+This article has multiple issues. Please help improve it or discuss these issues on the talk page. (Learn how and when to remove these messages)
+The examples and perspectives in this section may not represent a worldwide view of the subject. (May 2022)
+This article needs more citations. (September 2024)
+
+graph with an example of steps in a failure mode and effects analysis
+Failure mode and effects analysis (FMEA; often written with "failure modes" in plural) is the process of reviewing as many components, assemblies, and subsystems as possible to identify potential failure modes in a system and their causes and effects. For each component, the failure modes and their resulting effects on the rest of the system are recorded in a specific FMEA worksheet. There are numerous variations of such worksheets. A FMEA can be a qualitative analysis,[1] but may be put on a semi-quantitative basis with an RPN (Risk Priority Number) model. Related methods combine mathematical failure rate models with statistical failure mode ratio databases. It was one of the first highly structured, systematic techniques for failure analysis.[2] It was developed by reliability engineers[3] in the late 1950s to study problems that might arise from malfunctions of military systems. An FMEA is often the first step of a system reliability study.
+
+A few different types of FMEA analyses exist, such as:
+
+Functional System
+Design
+Process
+Software
+Business Process
+Service
+Human Factors
+Concept
+Sometimes FMEA is extended to FMECA[4](failure mode, effects, and criticality analysis) with Risk Priority Numbers (RPN) to indicate criticality.
+
+FMEA is an inductive reasoning (forward logic) single point of failure analysis and is a core task in reliability engineering, safety engineering and quality engineering.
+
+A successful FMEA activity helps identify potential failure modes based on experience with similar products and processes—or based on common physics of failure logic. It is widely used in development and manufacturing industries in various phases of the product life cycle. Effects analysis refers to studying the consequences of those failures on different system levels.
+
+Functional analyses are needed as an input to determine correct failure modes, at all system levels, both for functional FMEA or piece-part (hardware) FMEA. An FMEA is used to structure mitigation for risk reduction based on either reducing the severity of the failure mode or effect, or on lowering the probability of failure, or both.
+
+The initial FMEA is in principle a full inductive (forward logic) analysis; however the failure probability can only be estimated or reduced by understanding the failure mechanism. Hence, FMEA may include information on causes of failure (deductive analysis) to reduce the possibility of occurrence by eliminating identified (root) causes. The FMEA can become a living document updated by implementing a failure reporting, analysis, and corrective action system (FRACAS) to identify any new field risks or higher-than-anticipated field failure rates.[5]
+
+Introduction
+
+A failure modes and effects analysis (FMEA) for a system of two amplifiers in parallel.
+The FME(C)A is a design tool used to systematically analyze postulated component failures and identify the resultant effects on system operations. The analysis is sometimes characterized as consisting of two sub-analyses, the first being the failure modes and effects analysis (FMEA), and the second, the criticality analysis (CA).[6] Successful development of an FMEA requires that the analyst include all significant failure modes for each contributing element or part in the system. FMEAs can be performed at the system, subsystem, assembly, subassembly or part level.
+
+The FMECA should be a living document during development of a hardware design. It should be scheduled and completed concurrently with the design. If completed in a timely manner, the FMECA can help guide design decisions. The usefulness of the FMECA as a design tool and in the decision-making process is dependent on the effectiveness and timeliness with which design problems are identified. Timeliness is probably the most important consideration. In the extreme case, the FMECA would be of little value to the design decision process if the analysis is performed after the hardware is built. While the FMECA identifies all part failure modes, its primary benefit is the early identification of all critical and catastrophic subsystem or system failure modes so they can be eliminated or minimized through design modification at the earliest point in the development effort; therefore, the FMECA should be performed at the system level as soon as preliminary design information is available and extended to the lower levels as the detail design progresses.
+
+Remark: For more complete scenario modelling another type of reliability analysis may be considered, for example fault tree analysis (FTA); a deductive (backward logic) failure analysis that may handle multiple failures within the item and/or external to the item including maintenance and logistics. It starts at higher functional / system level. An FTA may use the basic failure mode FMEA records or an effect summary as one of its inputs (the basic events). Interface hazard analysis, human error analysis and others may be added for completion in scenario modelling.
+
+Functional failure mode and effects analysis
+The analysis should always be started by someone listing the functions that the design needs to fulfill. Functions are the starting point of a well done FMEA, and using functions as baseline provides the best yield of an FMEA. After all, a design is only one possible solution to perform functions that need to be fulfilled. This way an FMEA can be done on concept designs as well as detail designs, on hardware as well as software, and no matter how complex the design.
+
+When performing a FMECA, interfacing hardware (or software) is first considered to be operating within specification. After that it can be extended by consequently using one of the 5 possible failure modes of one function of the interfacing hardware as a cause of failure for the design element under review. This gives the opportunity to make the design robust against function failure elsewhere in the system.
+
+In addition, each part failure postulated is considered to be the only failure in the system (i.e., it is a single failure analysis). In addition to the FMEAs done on systems to evaluate the impact lower level failures have on system operation, several other FMEAs are done. Special attention is paid to interfaces between systems and in fact at all functional interfaces. The purpose of these FMEAs is to assure that irreversible physical and/or functional damage is not propagated across the interface as a result of failures in one of the interfacing units. These analyses are done to the piece part level for the circuits that directly interface with the other units. The FMEA can be accomplished without a CA, but a CA requires that the FMEA has previously identified system level critical failures. When both steps are done, the total process is called an FMECA.
+
+Ground rules
+The ground rules of each FMEA include a set of project selected procedures; the assumptions on which the analysis is based; the hardware that has been included and excluded from the analysis; and the rationale for the exclusions. The ground rules also describe the indenture level of the analysis (i.e. the level in the hierarchy of the part to the sub-system, sub-system to the system, etc.), the basic hardware status, and the criteria for system and mission success. Every effort should be made to define all ground rules before the FMEA begins; however, the ground rules may be expanded and clarified as the analysis proceeds. A typical set of ground rules (assumptions) follows:[7]
+
+Only one failure mode exists at a time.
+All inputs (including software commands) to the item being analyzed are present and at nominal values.
+All consumables are present in sufficient quantities.
+Nominal power is available.
+Benefits
+Major benefits derived from a properly implemented FMECA effort are as follows. It provides:
+
+A documented method for selecting a design with a high probability of successful operation and safety.
+A documented uniform method of assessing potential failure mechanisms, failure modes and their impact on system operation, resulting in a list of failure modes ranked according to the seriousness of their system impact and likelihood of occurrence.
+Early identification of single failure points (SFPS) and system interface problems, which may be critical to mission success and/or safety. They also provide a method of verifying that switching between redundant elements is not jeopardized by postulated single failures.
+An effective method for evaluating the effect of proposed changes to the design and/or operational procedures on mission success and safety.
+A basis for in-flight troubleshooting procedures and for locating performance monitoring and fault-detection devices.
+Criteria for early planning of tests.
+From the above list, early identifications of SFPS, input to the troubleshooting procedure and locating of performance monitoring / fault detection devices are probably the most important benefits of the FMECA. In addition, the FMECA procedures are straightforward and allow orderly evaluation of the design.
+
+History
+Procedures for conducting FMECA were described in 1949 in US Armed Forces Military Procedures document MIL-P-1629,[8] revised in 1980 as MIL-STD-1629A.[9] A similar FMECA for aerospace, ARP5580[10] (Recommended FMEA practices for non-automobiles) is used to meet AS9100 compliance.[11] By the early 1960s, contractors for the U.S. National Aeronautics and Space Administration (NASA) were using variations of FMECA or FMEA under a variety of names.[12][13] NASA programs using FMEA variants included Apollo, Viking, Voyager, Magellan, Galileo, and Skylab.[14][15][16] The civil aviation industry was an early adopter of FMEA, with the Society for Automotive Engineers (SAE, an organization covering aviation and other transportation beyond just automotive, despite its name) publishing ARP926 in 1967.[17] After two revisions, Aerospace Recommended Practice ARP926 has been replaced by ARP4761, which is now broadly used in civil aviation.
+
+During the 1970s, use of FMEA and related techniques spread to other industries. In 1971 NASA prepared a report for the U.S. Geological Survey recommending the use of FMEA in assessment of offshore petroleum exploration.[18] A 1973 U.S. Environmental Protection Agency report described the application of FMEA to wastewater treatment plants.[19] FMEA as application for HACCP on the Apollo Space Program moved into the food industry in general.[20]
+
+The automotive industry began to use FMEA by the mid 1970s.[21] Ford Motor Company introduced FMEA to the automotive industry for safety and regulatory consideration after the Pinto affair. Ford applied the same approach to processes (PFMEA) to consider potential process induced failures prior to launching production. In 1993 the Automotive Industry Action Group (AIAG) first published an FMEA standard for the automotive industry.[22] As of 2026, it is now in its fourth edition.[23] Soon after SAE first published related standard J1739 (Surface Vehicle Recommended Practice - Automotive) in 1994 that in 2026 is in its fifth edition.[24][25] In 2019, AIAG and SAE J1739 method descriptions were replaced by the new, harmonized AIAG / VDA FMEA handbook of the former FMEA standards of AIAG, VDA, SAE and other method descriptions.[26][27][28] As of 2024, the AIAG / VDA FMEA Handbook is accepted by GM, Ford, Stellantis, Honda NA, BMW, Volkswagen Group, Mercedes-Benz Group AG (formerly Daimler AG), and Daimler Truck.[29]
+
+Although initially developed by the military, FMEA methodology is now extensively used in a variety of industries including semiconductor processing, food service, plastics, software, and healthcare.[30] Toyota has taken this one step further with its design review based on failure mode (DRBFM) approach. The method is now supported by the American Society for Quality which provides detailed guides on applying the method.[31] The standard failure modes and effects analysis (FMEA) and failure modes, effects and criticality analysis (FMECA) procedures identify the product failure mechanisms, but may not model them without specialized software. This limits their applicability to provide a meaningful input to critical procedures such as virtual qualification, root cause analysis, accelerated test programs, and to remaining life assessment. To overcome the shortcomings of FMEA and FMECA a failure modes, mechanisms and effect analysis (FMMEA) has often been used.
+
+A variation of FMEA developed for functional safety applications is called Design Deviation and Mitigation Analysis (DDMA).[5] The DDMA variation adds information not normally included in a FMEA such as the automatic diagnostic mitigations, latent fault tests, and useful life. DDMA deletes RPN numbers as they are replaced by FMEDA results.[32]
+
+Following the release of IATF 16949:2016, an international quality standard that requires companies to have an organization-specific documented FMEA process, many original equipment manufacturers (OEMs) like Ford are updating their Customer Specific Requirements (CSR) to include the usage of specific FMEA software.[33] For Ford specifically, these requirements had multiple-stage compliance deadlines of July and December of 2022.[34]
+
+Basic terms
+The following covers some basic FMEA terminology.[35]
+
+Action priority (AP)
+The AP replaces the former risk matrix and RPN in the AIAG / VDA FMEA handbook 2019. It makes a statement about the need for additional improvement measures.
+Failure
+The loss of a function under stated conditions.
+Failure mode
+The specific manner or way by which a failure occurs in terms of failure of the part, component, function, equipment, subsystem, or system under investigation. Depending on the type of FMEA performed, failure mode may be described at various levels of detail. A piece part FMEA will focus on detailed part or component failure modes (such as fully fractured axle or deformed axle, or electrical contact stuck open, stuck short, or intermittent). A functional FMEA will focus on functional failure modes. These may be general (such as no function, over function, under function, intermittent function, or unintended function) or more detailed and specific to the equipment being analyzed. A PFMEA will focus on process failure modes (such as inserting the wrong drill bit).
+Failure cause and/or mechanism
+Defects in requirements, design, process, quality control, handling or part application, which are the underlying cause or sequence of causes that initiate a process (mechanism) that leads to a failure mode over a certain time. A failure mode may have more causes. For example; "fatigue or corrosion of a structural beam" or "fretting corrosion in an electrical contact" is a failure mechanism and in itself (likely) not a failure mode. The related failure mode (end state) is a "full fracture of structural beam" or "an open electrical contact". The initial cause might have been "Improper application of corrosion protection layer (paint)" and /or "(abnormal) vibration input from another (possibly failed) system".
+Failure effect
+Immediate consequences of a failure on operation, or more generally on the needs for the customer / user that should be fulfilled by the function but now is not, or not fully, fulfilled.
+Indenture levels (bill of material or functional breakdown)
+An identifier for system level and thereby item complexity. Complexity increases as levels are closer to one.
+Local effect
+The failure effect as it applies to the item under analysis.
+Next higher level effect
+The failure effect as it applies at the next higher indenture level.
+End effect
+The failure effect at the highest indenture level or total system.
+Detection
+The means of detection of the failure mode by maintainer, operator or built in detection system, including estimated dormancy period (if applicable).
+Probability
+The likelihood of the failure occurring.
+Risk priority number (RPN)
+Severity (of the event) × probability (of the event occurring) × detection (probability that the event would not be detected before the user was aware of it).
+Severity
+The consequences of a failure mode. Severity considers the worst potential consequence of a failure, determined by the degree of injury, property damage, system damage and/or time lost to repair the failure.
+Remarks / mitigation / actions
+Additional info, including the proposed mitigation or actions used to lower a risk or justify a risk level or scenario.
+Example of FMEA worksheet
+Example FMEA worksheet[36]
+FMEA Ref.	Item	Potential failure mode	Potential cause(s) / mechanism	Mission phase	Local effects of failure	Next higher level effect	System-level end effect	(P) Probability (estimate)	(S) Severity	(D) Detection (indications to operator, maintainer)	Detection dormancy period	Risk level P*S (+D)	Actions for further investigation / evidence	Mitigation / requirements
+1.1.1.1	Brake manifold ref. designator 2b, channel A, o-ring	Internal leakage from channel A to B	a) O-ring compression set (creep) failure
+b) surface damage during assembly
+
+Landing	Decreased pressure to main brake hose	No left wheel braking	Severely reduced aircraft deceleration on ground and side drift. Partial loss of runway position control. Risk of collision	(C) Occasional	(V) Catastrophic (this is the worst case)	(1) Flight computer and maintenance computer will indicate "Left main brake, pressure low"	Built-in test interval is 1 minute	Unacceptable	Check dormancy period and probability of failure	Require redundant independent brake hydraulic channels and/or require redundant sealing and classify o-ring as critical part class 1
+Probability (P)
+Source:[37]
+
+It is necessary to look at the cause of a failure mode and the likelihood of occurrence. This can be done by analysis, calculations / FEM, looking at similar items or processes and the failure modes that have been documented for them in the past. A failure cause is looked upon as a design weakness. All the potential causes for a failure mode should be identified and documented. This should be in technical terms. Examples of causes are: Human errors in handling, manufacturing induced faults, fatigue, creep, abrasive wear, erroneous algorithms, excessive voltage or improper operating conditions or use (depending on the used ground rules). A failure mode may be given a Probability Ranking with a defined number of levels. This field is also often referred to as an Occurrence Rating.[31]
+
+Rating	Meaning
+1	Extremely unlikely (virtually impossible or no known occurrences on similar products or processes, with many running hours)
+2	Remote (relatively few failures)
+3	Occasional (occasional failures)
+4	Reasonably possible (repeated failures)
+5	Frequent (failure is almost inevitable)
+For a piece part FMEA, quantitative probability may be calculated from the results of a reliability prediction analysis and the failure mode ratios from a failure mode distribution catalog, such as RAC FMD-97.[38] This method allows a quantitative FTA to use the FMEA results to verify that undesired events meet acceptable levels of risk.
+
+Severity (S)
+Source:[39]
+
+Determine the Severity for the worst-case scenario adverse end effect (state). It is convenient to write these effects down in terms of what the user might see or experience in terms of functional failures. Examples of these end effects are: full loss of function x, degraded performance, functions in reversed mode, too late functioning, erratic functioning, etc. Each end effect is given a Severity number (S) from, say, I (no effect) to V (catastrophic), based on cost and/or loss of life or quality of life. These numbers prioritize the failure modes (together with probability and detectability). Below a typical classification is given. Other classifications are possible. See also hazard analysis.
+
+Rating	Meaning
+1	No relevant effect on reliability or safety
+2	Very minor, no damage, no injuries, only results in a maintenance action (only noticed by discriminating customers)
+3	Minor, low damage, light injuries (affects very little of the system, noticed by average customer)
+4	Critical (causes a loss of primary function; loss of all safety margins, 1 failure away from a catastrophe, severe damage, severe injuries, max 1 possible death)
+5	Catastrophic (product becomes inoperative; the failure may result in complete unsafe operation and possible multiple deaths)
+Detection (D)
+Source:[40]
+
+The means or method by which a failure is detected, isolated by operator and/or maintainer and the time it may take. This is important for maintainability control (availability of the system) and it is especially important for multiple failure scenarios. This may involve dormant failure modes (e.g. no direct system effect, while a redundant system / item automatically takes over or when the failure only is problematic during specific mission or system states) or latent failures (e.g. deterioration failure mechanisms, like metal growing a crack, but not of critical length). It should be made clear how the failure mode or cause can be discovered by an operator under normal system operation or if it can be discovered by the maintenance crew by some diagnostic action or automatic built in system test. A dormancy and/or latency period may be entered.
+
+Rating	Meaning
+1	Certain – fault will be caught on test
+2	Almost certain
+3	High
+4	Moderate
+5	Low
+6	Fault is undetected by operators or maintainers
+Dormancy or latency period
+The average time that a failure mode may be undetected may be entered if known. For example:
+
+Seconds, auto detected by maintenance computer
+8 hours, detected by turn-around inspection
+2 months, detected by scheduled maintenance block X
+2 years, detected by overhaul task x
+Indication
+If the undetected failure allows the system to remain in a safe / working state, a second failure situation should be explored to determine whether or not an indication will be evident to all operators and what corrective action they may or should take.
+
+Indications to the operator should be described as follows:
+
+Normal. An indication that is evident to an operator when the system or equipment is operating normally.
+Abnormal. An indication that is evident to an operator when the system has malfunctioned or failed.
+Incorrect. An erroneous indication to an operator due to the malfunction or failure of an indicator (i.e., instruments, sensing devices, visual or audible warning devices, etc.).
+PERFORM DETECTION COVERAGE ANALYSIS FOR TEST PROCESSES AND MONITORING (From ARP4761 Standard):
+
+This type of analysis is useful to determine how effective various test processes are at the detection of latent and dormant faults. The method used to accomplish this involves an examination of the applicable failure modes to determine whether or not their effects are detected, and to determine the percentage of failure rate applicable to the failure modes which are detected. The possibility that the detection means may itself fail latently should be accounted for in the coverage analysis as a limiting factor (i.e., coverage cannot be more reliable than the detection means availability). Inclusion of the detection coverage in the FMEA can lead to each individual failure that would have been one effect category now being a separate effect category due to the detection coverage possibilities. Another way to include detection coverage is for the FTA to conservatively assume that no holes in coverage due to latent failure in the detection method affect detection of all failures assigned to the failure effect category of concern. The FMEA can be revised if necessary for those cases where this conservative assumption does not allow the top event probability requirements to be met.
+
+After these three basic steps the Risk level may be provided.
+
+Risk level (P×S) and (D)
+Source:[41]
+
+Risk is the combination of end effect probability and severity where probability and severity includes the effect on non-detectability (dormancy time). This may influence the end effect probability of failure or the worst case effect severity. The exact calculation may not be easy in all cases, such as those where multiple scenarios (with multiple events) are possible and detectability / dormancy plays a crucial role (as for redundant systems). In that case fault tree analysis and/or event trees may be needed to determine exact probability and risk levels.
+
+Preliminary risk levels can be selected based on a risk matrix like that shown below, based on Mil. Std. 882.[42] The higher the risk level, the more justification and mitigation is needed to provide evidence and lower the risk to an acceptable level. High risk should be indicated to higher level management, who are responsible for final decision-making.
+
+Severity
+Probability
+I	II	III	IV	V	VI
+I	Low	Low	Low	Low	Moderate	High
+II	Low	Low	Low	Moderate	High	Unacceptable
+III	Low	Low	Moderate	Moderate	High	Unacceptable
+IV	Low	Moderate	Moderate	High	Unacceptable	Unacceptable
+V	Moderate	Moderate	High	Unacceptable	Unacceptable	Unacceptable
+After this step the FMEA has become like a FMECA.
+Enhanced Design FMEA Technique (DDMA)
+A new FMEA variation, Design Deviation and Mitigation Analysis (DDMA), has been introduced. This method adapts Functional Safety requirements to the Design FMEA process. This technique allows for the simultaneous collection of FMEDA information, leveraging functional safety engineering insights to streamline the FMEA.
+
+The functional safety process largely replaces the need for traditional Risk Priority Numbers (RPN). Severity is superseded by a more precise classification of end-level failure modes (safe, dangerous, annunciation, or no effect), while likelihood and detection are replaced by quantitative metrics from the FMEDA, which provides a far more precise analysis of hardware component failures and their impact. To facilitate FMEDA setup, the DDMA process also incorporates descriptions of automatic diagnostics (action taken, coverage) and evaluates the effectiveness of latent fault testing.[43]
+
+Timing
+FMEA should be used:
+
+When a product or process is being designed (or redesigned)
+When an existing product or process is applied in a novel way
+Before developing control plans or procedures for a new or redesigned process
+When trying to improve an existing product, process, or service
+When analyzing failures for an existing product, process, or service
+Periodically and regularly throughout the lifetime of the product, process, or service[31]
+The FMEA should be updated whenever:
+
+A new cycle begins (new product/process)
+Changes are made to the operating conditions
+A change is made in the design
+New regulations are instituted
+Customer feedback indicates a problem
+Uses
+Development of system requirements that minimize the likelihood of failures
+Development of designs and test systems to ensure that the failures have been eliminated or the risk is reduced to acceptable level
+Development and evaluation of diagnostic systems
+To help with design choices (trade-off analysis)
+Advantages
+Catalyst for teamwork and idea exchange between functions
+Collect information to reduce future failures, capture engineering knowledge
+Early identification and elimination of potential failure modes
+Emphasize problem prevention
+Fulfill legal requirements (product liability)
+Improve company image and competitiveness
+Improve production yield
+Improve the quality, reliability, and safety of a product/process
+Increase user satisfaction
+Maximize profit
+Minimize late changes and associated cost
+Reduce impact on company profit margin
+Reduce system development time and cost
+Reduce the possibility of same kind of failure in future
+Reduce the potential for warranty concerns
+Limitations
+While FMEA identifies important hazards in a system, its results may not be comprehensive and the approach has limitations.[44][45][46] In the healthcare context, FMEA and other risk assessment methods, including SWIFT (Structured What If Technique) and retrospective approaches, have been found to have limited validity when used in isolation. Challenges around scoping and organisational boundaries appear to be a major factor in this lack of validity.[44]
+
+If used as a top-down tool, FMEA may only identify major failure modes in a system. Fault tree analysis (FTA) is better suited for "top-down" analysis. When used as a bottom-up tool FMEA can augment or complement FTA and identify many more causes and failure modes resulting in top-level symptoms. It is not able to discover complex failure modes involving multiple failures within a subsystem, or to report expected failure intervals of particular failure modes up to the upper level subsystem or system.[citation needed ]
+
+Additionally, the multiplication of the severity, occurrence and detection rankings may result in rank reversals, where a less serious failure mode receives a higher RPN than a more serious failure mode.[47] The reason for this is that the rankings are ordinal scale numbers, and multiplication is not defined for ordinal numbers. The ordinal rankings only say that one ranking is better or worse than another, but not by how much. For instance, a ranking of "2" may not be twice as severe as a ranking of "1", or an "8" may not be twice as severe as a "4", but multiplication treats them as though they are. See Level of measurement for further discussion. Various solutions to this problems have been proposed, e.g., the use of fuzzy logic as an alternative to classic RPN model.[48][49][50][51] In the new AIAG / VDA FMEA handbook (2019) the RPN approach was replaced by the AP (action priority) in the Supplemental FMEA for Monitoring and System Response (FMEA-MSR) method.[52][53][28]
+
+The FMEA worksheet is hard to produce, hard to understand and read, as well as hard to maintain. The use of neural network techniques to cluster and visualise failure modes were suggested starting from 2010.[54][55][56] An alternative approach is to combine the traditional FMEA table with a set of bow-tie diagrams. The diagrams provide a visualisation of the chains of cause and effect, while the FMEA table provides the detailed information about specific events.[57]
+
+Types
+Functional: before design solutions are provided (or only on high level) functions can be evaluated on potential functional failure effects. General Mitigations ("design to" requirements) can be proposed to limit consequence of functional failures or limit the probability of occurrence in this early development. It is based on a functional breakdown of a system. This type may also be used for software evaluation.
+Interface: analysis at boundaries with subsystems or external systems.
+Concept design / hardware: analysis of systems or subsystems in the early design concept stages to analyse the failure mechanisms and lower level functional failures, especially to different concept solutions in more detail. It may be used in trade-off studies.
+Detailed design / hardware: analysis of products prior to production. These are the most detailed (in MIL 1629 called Piece-Part or Hardware FMEA) FMEAs and used to identify any possible hardware (or other) failure mode up to the lowest part level. It should be based on hardware breakdown (e.g. the BoM = bill of materials). Any failure effect severity, failure prevention (mitigation), failure detection and diagnostics may be fully analyzed in this FMEA.
+Process: analysis of manufacturing and assembly processes. Both quality and reliability may be affected from process faults. The input for this FMEA is amongst others a work process / task breakdown.
+Software FMEA
+Source:[58]
+
+The software FMEA focuses on failure modes that originate in the software requirements, design, code or interfaces. The software should not be treated as a "black box" in this analysis. Instead a listing of root causes that historically lead to software failures should be considered instead. The Common Defect Enumeration (CDE)[59] is the preferred method for software FMEA as it has a listing of root causes for software failures that include faulty functionality, faulty error handling, faulty state management, faulty timing, faulty sequencing, faulty processing, faulty usability, faulty machine learning, etc. The software FMEA is a design FMEA in that the goal is to identify missing, insufficient or incorrect design specifications before the code is written.
+
+The probability of a software failure is assessed as follows:
+
+Existence: Are the specifications/design/code clearly insufficient or incorrect?
+Manifestation: Is the event a single or multiple point failure? How many installed sites will have the feature with the failure mode?
+Controls: How many independent controls for this failure mode currently exist in the design?
+Detectability: Is there an explicit test procedure for this failure mode?
+Probability is NOT computed from software failure rates for the simple reason that software failure rates measure the time between software failures of EVERY root cause as opposed to the time between a failure due to a single root cause. Additionally, with software failures, the root causes will either be corrected or avoided when the failure occurs. So, time between a specific root cause has minimal value.
+
+Severity must consider the fact that software can fail differently than hardware:
+
+Software failures from the same root cause can occur repeated in a short period of time. This doesn't happen with hardware.
+Medium severity failures that occur repeatedly can result in a very serious system failure. So the analyst must consider this when assessing severity.
+Software failures aren't limited to a total loss of function. As per the IEEE 1633, if the software performs a function that is not correct as per the requirements, it is counted as a failure.
+Compensating provisions don't necessarily mitigate the severity of a software failure. That's because many software failures occur without warning and many cause damage before an operator can intervene.
